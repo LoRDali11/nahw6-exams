@@ -62,12 +62,11 @@ th{color:var(--text-muted);font-weight:600}
 
   <!-- بوابة الإعدادات -->
   <div class="card" id="setupCard">
-    <h2 style="margin-top:0;font-size:1.05rem">ربط الخلفية</h2>
-    <p class="small">الصق رابط تطبيق الويب (Apps Script) والمفتاح السري. يُحفظان في متصفحك فقط ولا يغادرانه إلا للرابط نفسه.</p>
-    <label for="urlInput">رابط الخلفية (ينتهي بـ /exec)</label>
-    <input id="urlInput" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec">
+    <h2 style="margin-top:0;font-size:1.05rem">صفحة المدير</h2>
+    <p class="small">اكتب المفتاح السري مرة واحدة، وسيُحفظ في متصفحك. رابط الخلفية مضبوط جاهزًا.</p>
+    <input id="urlInput" type="hidden" value="https://script.google.com/macros/s/AKfycbyyhX4pF9yzidUi1RaW0l9SF1Oaj3APglIL8wOOhQgdAE_Q8yb5RklEj28yuCwg-3L0/exec">
     <label for="keyInput">المفتاح السري</label>
-    <input id="keyInput" type="password" dir="ltr" placeholder="المفتاح الذي اخترته في الكود">
+    <input id="keyInput" type="password" dir="ltr" placeholder="المفتاح السري">
     <div class="toolbar">
       <button id="saveBtn" class="primary">حفظ واتصال</button>
       <button id="demoBtn">عرض بيانات تجريبية للمعاينة</button>
@@ -199,7 +198,7 @@ async function fetchData(){
     msg.classList.add("hidden");
     render(data.events || []);
   }catch(err){
-    msg.textContent = "تعذر جلب البيانات: " + err.message + " — تأكد من الرابط والمفتاح ثم اضغط «تحديث الآن».";
+    msg.textContent = "تعذر جلب البيانات: " + err.message + " — تأكد من المفتاح ثم اضغط «تحديث الآن».";
     msg.className = "msg err";
     msg.classList.remove("hidden");
   }
@@ -228,7 +227,7 @@ const DEMO_EVENTS = (function(){
 document.getElementById("saveBtn").onclick = ()=>{
   cfg.url = document.getElementById("urlInput").value.trim();
   cfg.key = document.getElementById("keyInput").value.trim();
-  if(!cfg.url || !cfg.key){ showSetup("ادخل الرابط والمفتاح السري أولًا."); return; }
+  if(!cfg.url || !cfg.key){ showSetup("اكتب المفتاح السري أولًا."); return; }
   saveCfg(); demoMode = false; showDash(); fetchData(); startAuto();
 };
 document.getElementById("demoBtn").onclick = ()=>{ demoMode = true; showDash(); render(DEMO_EVENTS); };
