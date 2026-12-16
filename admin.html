@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صفحة المدير — امتحانات تمرين 6</title>
+<style>
+:root{
+  --bg:#0f0f0f; --card:#1a1a1a; --card2:#222; --text:#f5f5f5; --text-muted:#a8a8a8;
+  --accent:#f5f5f5; --border:#333; --ok:#4caf7d; --warn:#e0a23c; --bad:#e05c5c;
+}
+body.light-mode{
+  --bg:#fafafa; --card:#ffffff; --card2:#f0f0f0; --text:#141414; --text-muted:#5c5c5c;
+  --accent:#141414; --border:#ddd;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;padding:16px}
+.wrap{max-width:1000px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:1.35rem;margin:0}
+.sub{color:var(--text-muted);font-size:.9rem;margin-top:4px}
+button{background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.95rem}
+button:hover{opacity:.85}
+button.primary{background:var(--accent);color:var(--bg);font-weight:700;border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.stat .num{font-size:1.9rem;font-weight:800;line-height:1.1}
+.stat .lbl{color:var(--text-muted);font-size:.85rem;margin-top:4px}
+.per-model{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.pm{flex:1;min-width:140px;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center}
+.pm b{font-size:1.3rem}
+input{width:100%;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:1rem;margin:6px 0 12px}
+label{font-size:.9rem;color:var(--text-muted)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:right;vertical-align:top}
+th{color:var(--text-muted);font-weight:600}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.8rem;border:1px solid var(--border)}
+.badge.done{color:var(--ok);border-color:var(--ok)}
+.badge.pending{color:var(--warn);border-color:var(--warn)}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;color:var(--text-muted);direction:ltr;display:inline-block}
+.hidden{display:none}
+.msg{padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--card2);margin-bottom:12px}
+.msg.err{color:var(--bad);border-color:var(--bad)}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.small{font-size:.82rem;color:var(--text-muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>صفحة المدير — امتحانات تمرين 6</h1>
+      <div class="sub">عدد مرات الدخول وميعاد كل دخول ودرجات من أنهوا الامتحان</div>
+    </div>
+    <div class="toolbar">
+      <button id="refreshBtn" class="hidden">تحديث الآن</button>
+      <button id="settingsBtn" class="hidden">الإعدادات</button>
+      <button id="themeBtn">الوضع الفاتح</button>
+    </div>
+  </header>
+
+  <!-- بوابة الإعدادات -->
+  <div class="card" id="setupCard">
+    <h2 style="margin-top:0;font-size:1.05rem">ربط الخلفية</h2>
+    <p class="small">الصق رابط تطبيق الويب (Apps Script) والمفتاح السري. يُحفظان في متصفحك فقط ولا يغادرانه إلا للرابط نفسه.</p>
+    <label for="urlInput">رابط الخلفية (ينتهي بـ /exec)</label>
+    <input id="urlInput" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec">
+    <label for="keyInput">المفتاح السري</label>
+    <input id="keyInput" type="password" dir="ltr" placeholder="المفتاح الذي اخترته في الكود">
+    <div class="toolbar">
+      <button id="saveBtn" class="primary">حفظ واتصال</button>
+      <button id="demoBtn">عرض بيانات تجريبية للمعاينة</button>
+    </div>
+    <div class="msg err hidden" id="setupErr"></div>
+  </div>
+
+  <!-- لوحة البيانات -->
+  <div id="dash" class="hidden">
+    <div class="msg hidden" id="statusMsg"></div>
+    <div class="stats">
+      <div class="stat"><div class="num" id="stEntries">0</div><div class="lbl">إجمالي مرات الدخول</div></div>
+      <div class="stat"><div class="num" id="stVisitors">0</div><div class="lbl">زائر فريد</div></div>
+      <div class="stat"><div class="num" id="stFinishes">0</div><div class="lbl">مرات الإنهاء</div></div>
+      <div class="stat"><div class="num" id="stAvg">—</div><div class="lbl">متوسط الدرجات</div></div>
+    </div>
+    <div class="per-model">
+      <div class="pm">نموذج أ<br><b id="pmA">0</b> دخول</div>
+      <div class="pm">نموذج ب<br><b id="pmB">0</b> دخول</div>
+      <div class="pm">نموذج ج<br><b id="pmC">0</b> دخول</div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="toolbar" style="justify-content:space-between">
+        <h2 style="margin:0;font-size:1.05rem">سجل الدخول</h2>
+        <span class="small" id="lastUpdate"></span>
+      </div>
+      <div style="overflow-x:auto;margin-top:10px">
+      <table>
+        <thead><tr>
+          <th>ميعاد الدخول (القاهرة)</th><th>النموذج</th><th>الزائر</th><th>الحالة</th><th>الدرجة</th><th>زمن الحل</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      </div>
+      <p class="small" id="emptyMsg" style="display:none">لا توجد بيانات بعد. بمجرد أن يدخل أول طالب أي امتحان سيظهر هنا.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* رابط الخلفية الافتراضي — يُملأ بعد نشر Apps Script، أو يُدخل يدويًا من الإعدادات */
+const DEFAULT_URL = "https://script.google.com/macros/s/AKfycbyyhX4pF9yzidUi1RaW0l9SF1Oaj3APglIL8wOOhQgdAE_Q8yb5RklEj28yuCwg-3L0/exec";
+const CFG_KEY = "nahw6_admin_cfg";
+const MODEL_NAMES = {a:"أ", b:"ب", c:"ج"};
+let cfg = {url:"", key:""};
+let demoMode = false;
+let autoTimer = null;
+
+function loadCfg(){
+  try{ const s = JSON.parse(localStorage.getItem(CFG_KEY) || "{}"); cfg = {url:s.url||DEFAULT_URL, key:s.key||""}; }
+  catch(e){ cfg = {url:DEFAULT_URL, key:""}; }
+}
+function saveCfg(){ try{ localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); }catch(e){} }
+
+function fmtTime(iso){
+  try{
+    return new Intl.DateTimeFormat("ar-EG",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(new Date(iso));
+  }catch(e){ return iso || "—"; }
+}
+function fmtDur(sec){
+  if(sec==null || isNaN(sec)) return "—";
+  const m = Math.floor(sec/60), s = sec%60;
+  return m + " د " + String(s).padStart(2,"0") + " ث";
+}
+function shortId(v){ return v ? String(v).slice(0,10) : "—"; }
+
+function render(events){
+  const entries = events.filter(e=>e.type==="entry");
+  const finishes = {};
+  events.filter(e=>e.type==="finish").forEach(f=>{ finishes[f.sessionId]=f; });
+
+  const visitors = new Set(entries.map(e=>e.visitorId));
+  const finList = Object.values(finishes);
+  const avg = finList.length ? (finList.reduce((s,f)=>s+(Number(f.score)||0),0)/finList.length) : null;
+
+  document.getElementById("stEntries").textContent = entries.length;
+  document.getElementById("stVisitors").textContent = visitors.size;
+  document.getElementById("stFinishes").textContent = finList.length;
+  document.getElementById("stAvg").textContent = avg==null ? "—" : avg.toFixed(1) + " / 64";
+  document.getElementById("pmA").textContent = entries.filter(e=>e.model==="a").length;
+  document.getElementById("pmB").textContent = entries.filter(e=>e.model==="b").length;
+  document.getElementById("pmC").textContent = entries.filter(e=>e.model==="c").length;
+
+  const rows = entries.slice().sort((x,y)=> new Date(y.ts||y.server_ts) - new Date(x.ts||x.server_ts));
+  const tb = document.getElementById("rows");
+  tb.innerHTML = "";
+  rows.forEach(e=>{
+    const f = finishes[e.sessionId];
+    const tr = document.createElement("tr");
+    const tdTime = document.createElement("td"); tdTime.textContent = fmtTime(e.ts || e.server_ts);
+    const tdModel = document.createElement("td"); tdModel.textContent = "نموذج " + (MODEL_NAMES[e.model] || e.model || "—");
+    const tdVis = document.createElement("td");
+    const sp = document.createElement("span"); sp.className="mono"; sp.textContent = shortId(e.visitorId); tdVis.appendChild(sp);
+    const tdSt = document.createElement("td");
+    const bd = document.createElement("span");
+    bd.className = "badge " + (f ? "done" : "pending");
+    bd.textContent = f ? "أنهى" : "لم يُنهِ";
+    tdSt.appendChild(bd);
+    const tdScore = document.createElement("td"); tdScore.textContent = f ? (f.score + " / " + (f.total || 64)) : "—";
+    const tdDur = document.createElement("td"); tdDur.textContent = f ? fmtDur(Number(f.seconds)) : "—";
+    [tdTime,tdModel,tdVis,tdSt,tdScore,tdDur].forEach(td=>tr.appendChild(td));
+    tb.appendChild(tr);
+  });
+  document.getElementById("emptyMsg").style.display = rows.length ? "none" : "block";
+  document.getElementById("lastUpdate").textContent = "آخر تحديث: " + fmtTime(new Date().toISOString());
+}
+
+function showDash(){
+  document.getElementById("setupCard").classList.add("hidden");
+  document.getElementById("dash").classList.remove("hidden");
+  document.getElementById("refreshBtn").classList.remove("hidden");
+  document.getElementById("settingsBtn").classList.remove("hidden");
+}
+function showSetup(err){
+  document.getElementById("setupCard").classList.remove("hidden");
+  document.getElementById("dash").classList.add("hidden");
+  const e = document.getElementById("setupErr");
+  if(err){ e.textContent = err; e.classList.remove("hidden"); } else e.classList.add("hidden");
+}
+
+async function fetchData(){
+  if(demoMode){ render(DEMO_EVENTS); return; }
+  const msg = document.getElementById("statusMsg");
+  try{
+    const res = await fetch(cfg.url + "?key=" + encodeURIComponent(cfg.key));
+    const data = await res.json();
+    if(!data.ok) throw new Error(data.error === "unauthorized" ? "المفتاح السري غير صحيح" : (data.error || "خطأ غير معروف"));
+    msg.classList.add("hidden");
+    render(data.events || []);
+  }catch(err){
+    msg.textContent = "تعذر جلب البيانات: " + err.message + " — تأكد من الرابط والمفتاح ثم اضغط «تحديث الآن».";
+    msg.className = "msg err";
+    msg.classList.remove("hidden");
+  }
+}
+function startAuto(){
+  if(autoTimer) clearInterval(autoTimer);
+  autoTimer = setInterval(fetchData, 60000);
+}
+
+/* بيانات تجريبية للمعاينة فقط */
+const DEMO_EVENTS = (function(){
+  const now = Date.now(); const ev = [];
+  const mk = (minAgo, model, vis, fin, score, secs)=>{
+    const sid = "s-demo" + minAgo + model;
+    ev.push({type:"entry", model:model, visitorId:vis, sessionId:sid, ts:new Date(now-minAgo*60000).toISOString()});
+    if(fin) ev.push({type:"finish", model:model, visitorId:vis, sessionId:sid, score:score, total:64, seconds:secs, ts:new Date(now-(minAgo-8)*60000).toISOString()});
+  };
+  mk(50,"a","v-demo1111",true,58,512);
+  mk(42,"b","v-demo2222",true,41,733);
+  mk(30,"a","v-demo1111",true,61,460);
+  mk(18,"c","v-demo3333",false);
+  mk(6,"b","v-demo4444",true,52,601);
+  return ev;
+})();
+
+document.getElementById("saveBtn").onclick = ()=>{
+  cfg.url = document.getElementById("urlInput").value.trim();
+  cfg.key = document.getElementById("keyInput").value.trim();
+  if(!cfg.url || !cfg.key){ showSetup("ادخل الرابط والمفتاح السري أولًا."); return; }
+  saveCfg(); demoMode = false; showDash(); fetchData(); startAuto();
+};
+document.getElementById("demoBtn").onclick = ()=>{ demoMode = true; showDash(); render(DEMO_EVENTS); };
+document.getElementById("refreshBtn").onclick = fetchData;
+document.getElementById("settingsBtn").onclick = ()=>{
+  document.getElementById("urlInput").value = cfg.url;
+  document.getElementById("keyInput").value = cfg.key;
+  showSetup("");
+};
+document.getElementById("themeBtn").onclick = function(){
+  const light = document.body.classList.toggle("light-mode");
+  this.textContent = light ? "الوضع الغامق" : "الوضع الفاتح";
+};
+
+loadCfg();
+if(cfg.url && cfg.key){ showDash(); fetchData(); startAuto(); }
+</script>
+</body>
+</html>
