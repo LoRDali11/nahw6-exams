@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتحان النحو والصرف (3) — تمرين 6 نموذج (ج) — صواب وخطأ</title>
+<style>
+:root{
+  --bg:#0f0f0f; --surface:#1a1a1a; --surface-hover:#242424; --text:#f5f5f5;
+  --text-muted:#a3a3a3; --border:#2e2e2e; --accent:#ffffff; --accent-text:#0f0f0f;
+  --correct-bg:rgba(22,163,74,0.14); --correct-border:#22c55e; --correct-text:#4ade80;
+  --wrong-bg:rgba(220,38,38,0.14); --wrong-border:#ef4444; --wrong-text:#f87171;
+}
+body.light-mode{
+  --bg:#fafafa; --surface:#ffffff; --surface-hover:#f3f3f3; --text:#111111;
+  --text-muted:#555555; --border:#dcdcdc; --accent:#111111; --accent-text:#ffffff;
+  --correct-bg:rgba(22,163,74,0.1); --correct-border:#16a34a; --correct-text:#15803d;
+  --wrong-bg:rgba(220,38,38,0.1); --wrong-border:#dc2626; --wrong-text:#b91c1c;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;
+  transition:background .25s ease,color .25s ease}
+.container{max-width:780px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:16px 20px;margin-bottom:20px}
+header h1{font-size:1.35rem;font-weight:700;margin:0}
+header .subtitle{font-size:.9rem;color:var(--text-muted)}
+.header-left{display:flex;align-items:center;gap:10px}
+.timer-box{font-size:1.1rem;font-weight:700;font-variant-numeric:tabular-nums;
+  border:1px solid var(--border);border-radius:10px;padding:6px 14px}
+.theme-btn{background:var(--surface-hover);color:var(--text);border:1px solid var(--border);
+  border-radius:10px;padding:8px 14px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:inherit}
+.progress-info{display:flex;justify-content:space-between;font-size:.95rem;font-weight:600;margin-bottom:8px}
+.progress-track{height:8px;background:var(--surface-hover);border-radius:99px;overflow:hidden;margin-bottom:20px}
+.progress-fill{height:100%;background:var(--accent);width:0;transition:width .3s ease}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:20px}
+.question-number{display:inline-block;font-size:.9rem;font-weight:700;color:var(--text-muted);
+  border:1px solid var(--border);border-radius:99px;padding:2px 14px;margin-bottom:14px}
+.question-text{font-size:1.3rem;font-weight:600;line-height:1.8;margin:0 0 20px}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.options-grid.mc{grid-template-columns:1fr;gap:12px}
+.option-btn{background:var(--surface);color:var(--text);border:2px solid var(--border);border-radius:12px;
+  padding:18px 16px;font-size:1.25rem;font-weight:700;cursor:pointer;font-family:inherit;
+  transition:background .2s ease,border-color .2s ease}
+.option-btn:hover:not(:disabled){background:var(--surface-hover)}
+.option-btn:disabled{cursor:default;opacity:.85}
+.options-grid.mc .option-btn{display:flex;align-items:center;gap:12px;text-align:right;
+  justify-content:flex-start;font-size:1.1rem;font-weight:600}
+.opt-letter{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;
+  border:1px solid var(--border);border-radius:8px;font-size:.95rem;font-weight:700}
+.option-btn.selected-correct{background:var(--correct-bg);border-color:var(--correct-border);color:var(--correct-text)}
+.option-btn.selected-wrong{background:var(--wrong-bg);border-color:var(--wrong-border);color:var(--wrong-text)}
+.option-btn.reveal-correct{border-color:var(--correct-border);color:var(--correct-text)}
+.feedback-box{display:none;margin-top:22px;padding:18px;border:1px solid;border-radius:10px;animation:fadeIn .25s ease}
+.feedback-box.show{display:block}
+.feedback-box.ok{background:var(--correct-bg);border-color:var(--correct-border)}
+.feedback-box.no{background:var(--wrong-bg);border-color:var(--wrong-border)}
+.feedback-title{font-size:1.15rem;font-weight:700;margin-bottom:6px}
+.feedback-box.ok .feedback-title{color:var(--correct-text)}
+.feedback-box.no .feedback-title{color:var(--wrong-text)}
+.feedback-text{font-size:1.05rem;line-height:1.75}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.next-btn{display:none;width:100%;background:var(--accent);color:var(--accent-text);border:none;
+  border-radius:10px;padding:14px 28px;font-size:1.1rem;font-weight:700;cursor:pointer;font-family:inherit}
+.next-btn.show{display:block}
+.score-summary{text-align:center}
+.score-circle{width:130px;height:130px;border:4px solid var(--accent);border-radius:50%;
+  margin:0 auto 16px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-num{font-size:2rem;font-weight:800;line-height:1.1}
+.score-of{font-size:.9rem;color:var(--text-muted)}
+.grade-badge{font-size:1.35rem;font-weight:800;margin-bottom:8px}
+.grade-msg{color:var(--text-muted);margin-bottom:18px}
+.stats{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:22px;font-weight:700}
+.stats .ok{color:var(--correct-text)} .stats .no{color:var(--wrong-text)}
+.restart-btn{background:var(--accent);color:var(--accent-text);border:none;border-radius:10px;
+  padding:14px 28px;font-size:1.05rem;font-weight:700;cursor:pointer;font-family:inherit}
+.review-title{font-size:1.2rem;font-weight:800;margin:26px 0 14px}
+.review-item{background:var(--surface);border:1px solid var(--border);border-right:4px solid var(--border);
+  border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.review-item.ok{border-right-color:var(--correct-border)}
+.review-item.no{border-right-color:var(--wrong-border)}
+.review-q{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+.review-line{font-size:1rem;margin:3px 0}
+.review-line .ok{color:var(--correct-text);font-weight:700}
+.review-line .no{color:var(--wrong-text);font-weight:700}
+.review-exp{color:var(--text-muted);font-size:.98rem;margin-top:6px}
+.hidden{display:none!important}
+@media (max-width:540px){
+  header{padding:14px}
+  .question-text{font-size:1.15rem}
+  .options-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>امتحان النحو والصرف (3)</h1>
+      <div class="subtitle">تمرين 6 — نموذج (ج): صواب وخطأ</div>
+    </div>
+    <div class="header-left">
+      <div class="timer-box" id="timer">00:00</div>
+      <button class="theme-btn" id="themeBtn">الوضع الفاتح</button>
+    </div>
+  </header>
+
+  <section id="quizScreen">
+    <div class="progress-info">
+      <span id="qCounter">السؤال 1 من 32</span>
+      <span id="liveScore">الدرجة الحالية: 0</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="card">
+      <span class="question-number" id="qBadge">السؤال رقم 1</span>
+      <p class="question-text" id="qText"></p>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="feedback-box" id="feedbackBox">
+        <div class="feedback-title" id="feedbackTitle"></div>
+        <div class="feedback-text" id="feedbackText"></div>
+      </div>
+    </div>
+    <button class="next-btn" id="nextBtn">السؤال التالي</button>
+  </section>
+
+  <section id="resultScreen" class="hidden">
+    <div class="card score-summary">
+      <div class="score-circle">
+        <div class="score-num" id="finalScore">0</div>
+        <div class="score-of" id="finalOf">من 32</div>
+      </div>
+      <div class="grade-badge" id="gradeBadge"></div>
+      <div class="grade-msg" id="gradeMsg"></div>
+      <div class="stats">
+        <span class="ok" id="statOk"></span>
+        <span class="no" id="statNo"></span>
+        <span id="statTime"></span>
+      </div>
+      <button class="restart-btn" id="restartBtn">إعادة الامتحان</button>
+    </div>
+    <div class="review-title">مراجعة الإجابات</div>
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script>
+
+/* ===== تتبع الدخول لصفحة المدير — مجهول تمامًا ولا يؤثر على الامتحان ===== */
+const NAHW6_TRACK_URL = "https://script.google.com/macros/s/AKfycbyyhX4pF9yzidUi1RaW0l9SF1Oaj3APglIL8wOOhQgdAE_Q8yb5RklEj28yuCwg-3L0/exec"; /* ضع رابط خلفية Apps Script هنا بعد النشر */
+const NAHW6_MODEL = "c-tf";
+let nahw6SessionId = "";
+function nahw6VisitorId(){
+  try{
+    let v = localStorage.getItem("nahw6_visitor_id");
+    if(!v){ v = "v-" + Math.random().toString(36).slice(2,10) + Date.now().toString(36); localStorage.setItem("nahw6_visitor_id", v); }
+    return v;
+  }catch(e){ return "v-anon"; }
+}
+function nahw6Send(ev){
+  try{
+    if(!NAHW6_TRACK_URL) return;
+    fetch(NAHW6_TRACK_URL, {method:"POST", mode:"no-cors", keepalive:true,
+      headers:{"Content-Type":"text/plain"}, body: JSON.stringify(ev)}).catch(function(){});
+  }catch(e){}
+}
+function trackEntry(){
+  try{
+    nahw6SessionId = "s-" + Math.random().toString(36).slice(2,10) + Date.now().toString(36);
+    nahw6Send({type:"entry", model:NAHW6_MODEL, visitorId:nahw6VisitorId(), sessionId:nahw6SessionId, ts:new Date().toISOString()});
+  }catch(e){}
+}
+function trackFinish(score, total, secs){
+  try{
+    nahw6Send({type:"finish", model:NAHW6_MODEL, visitorId:nahw6VisitorId(), sessionId:nahw6SessionId, score:score, total:total, seconds:secs, ts:new Date().toISOString()});
+  }catch(e){}
+}
+const QUESTIONS = [{"type": "tf", "text": "أجاز ابن مالك وابن برهان تقديم الحال على صاحبها المجرور بحرف جر أصلي.", "answer": true, "explanation": "ابن مالك وابن برهان أجازا تقديم الحال على صاحبها المجرور بحرف جر أصلي."}, {"type": "tf", "text": "إذا تقدم المستثنى على المستثنى منه، وكان الكلام مثبتًا وجب رفعه على البدلية.", "answer": false, "explanation": "إذا تقدم المستثنى على المستثنى منه في الكلام المثبت وجب نصبه على الاستثناء، لا رفعه على البدلية."}, {"type": "tf", "text": "تكون الإضافة بمعنى (مِنْ) إذا كان المضاف إليه ظرفًا واقعًا فيه المضاف.", "answer": false, "explanation": "إذا كان المضاف إليه ظرفًا واقعًا فيه المضاف فالإضافة بمعنى (في)، لا بمعنى (مِنْ)."}, {"type": "tf", "text": "الإضافة المعنوية (المحضة) هي ما كان المضاف فيها غير وصف.", "answer": true, "explanation": "الإضافة المعنوية (المحضة) ما كان المضاف فيها غير وصف، أو وصفًا بمعنى الماضي."}, {"type": "tf", "text": "تصغير كلمة (غِلْمَان): غُلَيْمَان.", "answer": false, "explanation": "(غلمان) جمع تكسير للكثرة، يُصغَّر بردِّه إلى مفرده: غُلَيْم، ثم يُجمع جمع مذكر سالم: غُلَيْمُون، فالعبارة خطأ."}, {"type": "tf", "text": "تقبل أسماء الزمان المختصة النصب مطلقًا.", "answer": false, "explanation": "تنبيه: بمفتاح الدكتور العبارة «خطأ»، والصح نحويًّا «صواب»؛ فأسماء الزمان كلها صالحة للانتصاب على الظرفية مبهمها ومختصها، بخلاف المكان فلا ينتصب منه إلا المبهم. في امتحان الدكتور بنفس النص أجب بمفتاحه، ولو سُئلت عن التعليل فالصح صواب."}, {"type": "tf", "text": "تفتح شين العدد (عشرة) مع المذكر، وتسكن مع المؤنث.", "answer": true, "explanation": "شين (عشرة) تُفتح مع المذكر: عَشَرة، وتُسكن مع المؤنث: عَشْرة."}, {"type": "tf", "text": "تكون الإضافة بمعنى (مِنْ) إذا كان المضاف إليه ظرفًا واقعًا فيه المضاف.", "answer": false, "explanation": "إذا كان المضاف إليه ظرفًا واقعًا فيه المضاف فالإضافة بمعنى (في)، لا بمعنى (مِنْ)."}, {"type": "tf", "text": "تمييز النسبة الواقع بعد كل ما يدل على تعجب ينصب وجوبًا.", "answer": true, "explanation": "تمييز النسبة بعد ما يدل على تعجب يُنصب وجوبًا، نحو: ما أحسنه رجلًا."}, {"type": "tf", "text": "حكم المضاف إليه الجر دائمًا.", "answer": true, "explanation": "المضاف إليه مجرور دائمًا."}, {"type": "tf", "text": "ذهب الفارسي إلى أنه لا يلزم تقدير قول محذوف في الجملة الطلبية الواقعة خبرًا.", "answer": false, "explanation": "الجملة الطلبية الواقعة خبرًا يلزم فيها تقدير قول محذوف، فالعبارة خطأ."}, {"type": "tf", "text": "عند النسب إلى المنقوص، وكانت ياؤه رابعة وجب حذفها والإتيان بياء النسب.", "answer": false, "explanation": "ياء المنقوص الرابعة يجوز حذفها وقلبها واوًا عند النسب، فلا وجوب للحذف."}, {"type": "tf", "text": "في المثال: عندي عشرون درهمًا، العامل في التمييز هو العدد (عشرون).", "answer": true, "explanation": "العامل في تمييز (درهمًا) هو العدد (عشرون)."}, {"type": "tf", "text": "في قولنا تعالى: «وإن أسأتم فلها»، تفيد اللام معنى (في).", "answer": false, "explanation": "اللام في «فلها» بمعنى (على)، أي فعليها، لا بمعنى (في)."}, {"type": "tf", "text": "في قولنا: أكلت التفاح والقهوة، تعرب كلمة (القهوة) معطوفًا منصوبًا.", "answer": false, "explanation": "الواو هنا للمعية، فالقهوة مفعول معه، إذ لا يصح عطفها على التفاح في الأكل."}, {"type": "tf", "text": "في قولنا: الطالبان كلاهما مجد، تُعرب (كلاهما) في هذا المثال توكيدًا معنويًا.", "answer": false, "explanation": "(كلاهما) هنا مبتدأ ثانٍ و(مجد) خبره، لا توكيد معنوي، لأنها لم تُسبق بالمؤكَّد."}, {"type": "tf", "text": "في قولنا: محمد مكسو أخوه ثوبًا، عامل النصب في المفعول به هو اسم المفعول.", "answer": true, "explanation": "عامل النصب في (ثوبًا) هو اسم المفعول (مكسو)."}, {"type": "tf", "text": "في قولنا: نحن الشباب عماد المستقبل، تعرب كلمة (الشباب) خبرًا.", "answer": false, "explanation": "(الشباب) مفعول به على الاختصاص بفعل محذوف تقديره: أخص، لا خبر."}, {"type": "tf", "text": "في قوله تعالى: «وما يعلم جنود ربك إلا هو»، يجب تقديم المفعول به على الفاعل.", "answer": true, "explanation": "الفاعل محصور بـ(إلا)، فيجب تقديم المفعول به على الفاعل."}, {"type": "tf", "text": "قولنا: بسم الله الرحمن الرحيم، النعت في البسملة يجوز فيه القطع والإتباع.", "answer": true, "explanation": "النعت في البسملة يجوز فيه الإتباع على اللفظ والقطع على تقدير فعل محذوف."}, {"type": "tf", "text": "لا يأتي مميز (كذا) إلا مفردًا مجرورًا.", "answer": false, "explanation": "مميز (كذا) مفرد منصوب، لا مجرور."}, {"type": "tf", "text": "لا يجوز إبدال المضمر من الظاهر مطلقًا.", "answer": true, "explanation": "إبدال المضمر من الظاهر لا يجوز مطلقًا عند الجمهور."}, {"type": "tf", "text": "لا يشترط في الوصف الذي ينصب المفعول المطلق أن يكون متصرفًا.", "answer": false, "explanation": "الوصف الذي ينصب المفعول المطلق يُشترط فيه أن يكون متصرفًا، فالعبارة خطأ."}, {"type": "tf", "text": "لا يشترط في تنازع العاملين تقدمهما على المعمول.", "answer": false, "explanation": "تقدم العاملين على المعمول المتأخر شرط في التنازع، فالعبارة خطأ."}, {"type": "tf", "text": "من الأوزان التي تدل على النسب بدون ياء نسب في آخرها وزن (فعال).", "answer": true, "explanation": "وزن (فَعَّال) يدل على النسب دون ياء، نحو: نجَّار وبقَّال."}, {"type": "tf", "text": "من التوابع الجامدة عطف البيان والبدل.", "answer": true, "explanation": "عطف البيان والبدل من التوابع الجامدة، إذ لا يُشتقان."}, {"type": "tf", "text": "من أمثلة الحال الجامدة قوله تعالى: «انفروا خِفَافًا وثِقَالًا».", "answer": false, "explanation": "(خفافًا وثقالًا) صفتان مشبهتان، فهما حال مشتقة لا جامدة."}, {"type": "tf", "text": "من أمثلة الحال اللازمة قولنا: جاء زيد ضاحكًا.", "answer": false, "explanation": "(ضاحكًا) حال منتقلة، والحال اللازمة نحو: خلق الله الزرافة يديها أطول من رجليها."}, {"type": "tf", "text": "من مواضع الحال المؤولة بالمشتق أن تدل على سعر.", "answer": true, "explanation": "الحال الجامدة المؤولة بالمشتق تدل على سعر، نحو: بعته مدًّا بكذا، أي مسعَّرًا."}, {"type": "tf", "text": "مَنَعَ ابن مالك مجيء عطف البيان ومتبوعه نكرتين.", "answer": false, "explanation": "ابن مالك أجاز مجيء عطف البيان ومتبوعه نكرتين، فالعبارة خطأ."}, {"type": "tf", "text": "يجب أن يأتي مميز (كم) الخبرية مجموعًا.", "answer": false, "explanation": "مميز (كم) الخبرية يأتي مفردًا ومجموعًا مجرورًا، فلا يجب جمعه."}, {"type": "tf", "text": "يجب تقديم المفعول به على فعله وفاعله إذا أمن اللبس.", "answer": false, "explanation": "إذا أُمن اللبس جاز تقديم المفعول به على فعله وفاعله، لا وجب."}];
+const LETTERS = ["أ","ب","ج","د"];
+let order = [], current = 0, score = 0, userAnswers = [], seconds = 0, timerId = null;
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function tfRunOk(arr){
+  let run=1;
+  for(let i=1;i<arr.length;i++){
+    if(arr[i].type==="tf"&&arr[i-1].type==="tf"&&arr[i].answer===arr[i-1].answer){run++;if(run>3)return false;}
+    else run=1;
+  }
+  return true;
+}
+function prepare(){
+  let arr = QUESTIONS.map(q=>JSON.parse(JSON.stringify(q)));
+  for(let t=0;t<200;t++){ shuffle(arr); if(tfRunOk(arr)) break; }
+  // توزيع مواضع الإجابة الصحيحة في الاختياري بالتساوي تقريبًا، لكل عدد خيارات على حدة
+  const mcs = arr.filter(q=>q.type==="mc");
+  const byLen = {};
+  mcs.forEach(q=>{ (byLen[q.options.length] = byLen[q.options.length] || []).push(q); });
+  Object.values(byLen).forEach(group=>{
+    const len = group[0].options.length;
+    const positions = group.map((_,i)=>i % len);
+    shuffle(positions);
+    group.forEach((q,i)=>{
+      const correctText = q.options[q.correct];
+      const others = shuffle(q.options.filter((_,idx)=>idx!==q.correct));
+      const target = positions[i];
+      const newOpts = []; let oi = 0;
+      for(let k=0;k<q.options.length;k++){ newOpts.push(k===target?correctText:others[oi++]); }
+      q.options = newOpts; q.correct = target;
+    });
+  });
+  return arr;
+}
+function fmt(s){const m=String(Math.floor(s/60)).padStart(2,"0");const ss=String(s%60).padStart(2,"0");return m+":"+ss;}
+function startTimer(){stopTimer();seconds=0;document.getElementById("timer").textContent="00:00";
+  timerId=setInterval(()=>{seconds++;document.getElementById("timer").textContent=fmt(seconds);},1000);}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
+
+function renderQuestion(){
+  const q = order[current];
+  document.getElementById("qCounter").textContent = "السؤال "+(current+1)+" من "+order.length;
+  document.getElementById("liveScore").textContent = "الدرجة الحالية: "+score;
+  document.getElementById("progressFill").style.width = (current/order.length*100)+"%";
+  document.getElementById("qBadge").textContent = "السؤال رقم "+(current+1);
+  document.getElementById("qText").textContent = q.text;
+  const grid = document.getElementById("optionsGrid");
+  grid.innerHTML = "";
+  grid.className = "options-grid" + (q.type==="mc" ? " mc" : "");
+  const fb = document.getElementById("feedbackBox");
+  fb.className = "feedback-box";
+  document.getElementById("nextBtn").className = "next-btn";
+  if(q.type==="tf"){
+    [["✔ صواب",true],["✘ خطأ",false]].forEach(([label,val])=>{
+      const b=document.createElement("button"); b.className="option-btn"; b.textContent=label;
+      b.onclick=()=>answerTF(b,val); grid.appendChild(b);
+    });
+  }else{
+    q.options.forEach((opt,idx)=>{
+      const b=document.createElement("button"); b.className="option-btn";
+      b.innerHTML = '<span class="opt-letter">'+LETTERS[idx]+'</span><span></span>';
+      b.children[1].textContent = opt;
+      b.onclick=()=>answerMC(b,idx); grid.appendChild(b);
+    });
+  }
+}
+function showFeedback(ok, exp){
+  const fb=document.getElementById("feedbackBox");
+  fb.className="feedback-box show "+(ok?"ok":"no");
+  document.getElementById("feedbackTitle").textContent = ok?"✔ إجابة صحيحة!":"✘ إجابة خاطئة!";
+  document.getElementById("feedbackText").textContent = exp;
+  const nb=document.getElementById("nextBtn");
+  nb.textContent = current===order.length-1 ? "عرض النتيجة النهائية" : "السؤال التالي";
+  nb.className="next-btn show";
+  document.getElementById("liveScore").textContent="الدرجة الحالية: "+score;
+  document.getElementById("progressFill").style.width=((current+1)/order.length*100)+"%";
+}
+function answerTF(btn,val){
+  const q=order[current];
+  const btns=[...document.querySelectorAll(".option-btn")];
+  btns.forEach(b=>b.disabled=true);
+  const ok = val===q.answer;
+  btn.classList.add(ok?"selected-correct":"selected-wrong");
+  if(!ok){ btns[q.answer?0:1].classList.add("reveal-correct"); }
+  if(ok) score++;
+  userAnswers.push({q, userText: val?"صواب":"خطأ", correctText: q.answer?"صواب":"خطأ", ok});
+  showFeedback(ok, q.explanation);
+}
+function answerMC(btn,idx){
+  const q=order[current];
+  const btns=[...document.querySelectorAll(".option-btn")];
+  btns.forEach(b=>b.disabled=true);
+  const ok = idx===q.correct;
+  btn.classList.add(ok?"selected-correct":"selected-wrong");
+  if(!ok){ btns[q.correct].classList.add("reveal-correct"); }
+  if(ok) score++;
+  userAnswers.push({q, userText: q.options[idx], correctText: q.options[q.correct], ok});
+  showFeedback(ok, q.explanation);
+}
+function gradeDetails(pct){
+  if(pct>=85) return ["التقدير: ممتاز","أداء رائع، واصل على هذا المستوى."];
+  if(pct>=75) return ["التقدير: جيد جداً","أداء قوي، وقليل من المراجعة يصلك إلى الامتياز."];
+  if(pct>=65) return ["التقدير: جيد","أداء جيد، راجع أخطاءك في الأسفل لتثبيت القواعد."];
+  if(pct>=50) return ["التقدير: مقبول","بداية موفقة، راجع الشرح أسفل كل سؤال وحاول مرة أخرى."];
+  return ["التقدير: راسب","لا بأس، راجع القواعد من قسم المراجعة ثم أعد الامتحان."];
+}
+function showResult(){
+  trackFinish(score, order.length, seconds);
+  stopTimer();
+  document.getElementById("quizScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  const total=order.length, pct=score/total*100;
+  document.getElementById("finalScore").textContent=score;
+  document.getElementById("finalOf").textContent="من "+total;
+  const [g,msg]=gradeDetails(pct);
+  document.getElementById("gradeBadge").textContent=g+" ("+Math.round(pct)+"%)";
+  document.getElementById("gradeMsg").textContent=msg;
+  document.getElementById("statOk").textContent="✔ صحيحة: "+score;
+  document.getElementById("statNo").textContent="✘ خاطئة: "+(total-score);
+  document.getElementById("statTime").textContent="الزمن المستغرق: "+fmt(seconds);
+  const list=document.getElementById("reviewList"); list.innerHTML="";
+  userAnswers.forEach((a,i)=>{
+    const d=document.createElement("div"); d.className="review-item "+(a.ok?"ok":"no");
+    const qEl=document.createElement("div"); qEl.className="review-q";
+    qEl.textContent=(i+1)+". "+a.q.text; d.appendChild(qEl);
+    const u=document.createElement("div"); u.className="review-line";
+    u.innerHTML="إجابتك: "+'<span class="'+(a.ok?"ok":"no")+'"></span>';
+    u.querySelector("span").textContent=(a.ok?"✔ ":"✘ ")+a.userText; d.appendChild(u);
+    if(!a.ok){
+      const c=document.createElement("div"); c.className="review-line";
+      c.innerHTML='الإجابة الصحيحة: <span class="ok"></span>';
+      c.querySelector("span").textContent=a.correctText; d.appendChild(c);
+    }
+    const e=document.createElement("div"); e.className="review-exp";
+    e.textContent=a.q.explanation; d.appendChild(e);
+    list.appendChild(d);
+  });
+  window.scrollTo({top:0});
+}
+function startExam(){
+  trackEntry();
+  order=prepare(); current=0; score=0; userAnswers=[];
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("quizScreen").classList.remove("hidden");
+  startTimer(); renderQuestion();
+}
+document.getElementById("nextBtn").onclick=()=>{
+  if(current<order.length-1){ current++; renderQuestion(); window.scrollTo({top:0}); }
+  else showResult();
+};
+document.getElementById("restartBtn").onclick=startExam;
+document.getElementById("themeBtn").onclick=function(){
+  const light=document.body.classList.toggle("light-mode");
+  this.textContent = light ? "الوضع الغامق" : "الوضع الفاتح";
+};
+startExam();
+</script>
+</body>
+</html>
